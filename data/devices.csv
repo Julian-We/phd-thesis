@@ -1,0 +1,40 @@
+﻿\bfseries  Device,\bfseries  Description,\bfseries  Manufacturer
+Ar-Ion Laser,Argon-Laser - \Gls{lsm},LASOS Lasertechnik Ltd. 
+Axio Imager.M2 ,Stem - Spinning disc confocal microscope (SD1),Zeiss 
+Axio Imager.Z1,Stem - Spinning disc confocal microscope (SD2),Zeiss 
+Axio Imager.M1,Stem - \Gls{lsm},Zeiss 
+Borosilicate Glass Capillaries TW 100-4,Injection Capillaries – 1mm,World Precision Instruments 
+Centrifuge 5418 (bench),Centrifuge,Eppendorf 
+Centrifuge 5420,Centrifuge Morpholinos and RNAs,Eppendorf 
+Centrifuge 5424 ,Centrifuge Morpholinos and RNAs,Eppendorf 
+Centrifuge 5804 R,Centrifuge - Mini preps,Eppendorf 
+EC 105 ,Powersupply for electrophoresis,E-C Apparatus Corporation 
+E-Box VX2,UV agarose gel imager,Peqlab Biotechnology Ltd.
+"Glas beads 2,85-3,45 mm",Plating Bacteria ,Carl Roth Ltd
+Grant Boekel BBA Block Heater ,Heating Block – 65 \si{\degreeCelsius} (RNA bench),Grant Instruments Ltd. 
+Grant Boekel BBA Block Heater ,Heating Block for LMA – 37 \si{\degreeCelsius},Grant Instruments Ltd. 
+Cooled Incubator MIR-154,Incubator for zebrafish embryos - 25 and 28 \si{\degreeCelsius},Panasonic
+Incubator ,Incubator for bacterial cultures – 37 \si{\degreeCelsius},Binder Ltd. 
+Leica M205 FA ,Stereomicroscope - dechorionation and ramping (Confocal room),Leica 
+Leica M775 ,Stereomicroscope - dechorionation,Leica
+Leica S8AP0 ,Stereomicroscope - dechorionation,Leica 
+LSM 710 ,Laser Scanning Unit - \Gls{lsm},Zeiss
+Mastercycler® nexus gradient ,\gls{pcr} machine,Eppendorf 
+MiniSpin Centrifuge,Centrifuge,Eppendorf
+NanoDrop 1000 ,DNA and RNA concentration measurement,Peqlab Biotechnology Ltd. 
+ORCA-flash 4.0 LT+ Digital Camera  C11440 ,Camera - SD1,Hamamatsu Photonics K.K. 
+PerfectBlue Mini and Midi,Gel chambers for electrophoresis ,Peqlab Biotechnology Ltd.
+PN-30 Microelectrode puller ,Injection needle pulling ,NARISHIGE Japan 
+PV820 Pneumatic PicoPump Microinjector,Picoinjection device,World Precision Instruments
+QImaging RetigaTM,Camera - SD2,QImaging
+S1000TM Thermal Cycler ,\gls{pcr} machine,Bio-Rad Laboratories Ltd.  
+Shaking Incubator GFL 3031,Incubation of bacterial mini and midi cultures - \SI{37}{\degreeCelsius} and 180 rpm,GFL (today LAUDA Ltd.) 
+Spinning Disc CSU-X1,Yokogawa Spinning Disc - SD1,Yokogawa Ltd. 
+Spinning Disc CSU-X1,Yokogawa Spinning Disc - SD2,Yokogawa Ltd. 
+Sprout® Plus Mini Centrifuge,Tablecentrifuge (RNA bench),Heathrow Scientific
+TempController 2000-1,Heating stage - Confocal,PeCon Ltd. 
+TempController 2000-2,Heating stage - SD1 and SD2,PeCon Ltd. 
+UV-Lamp ,LSM,CODIX
+UV-Lamp ,SD1,CODIX
+UV-Lamp ,SD2,CODIX
+Vortex-Genie 2 ,Vortexing ,Scientific Industries 

@@ -1,0 +1,48 @@
+\makeatletter
+\newcommand{\birthplace}[1]{\gdef\@birthplace{#1}}
+\newcommand{\submissionyear}[1]{\gdef\@submissionyear{#1}}
+\newcommand{\dean}[2][Dekanin/Dekan]{\gdef\@deanlabel{#1}\gdef\@dean{#2}}
+\newcommand{\firstreviewer}[2][Erste Gutachterin/\newline Erster Gutachter]%
+  {\gdef\@firstrevlabel{#1}\gdef\@firstrev{#2}}
+\newcommand{\secondreviewer}[2][Zweite Gutachterin/\newline Zweiter Gutachter]%
+  {\gdef\@secondrevlabel{#1}\gdef\@secondrev{#2}}
+\birthplace{(Geburtsort)}\submissionyear{\the\year}
+\dean{}\firstreviewer{}\secondreviewer{}
+
+\newcommand{\@titleblank}{\makebox[7cm]{\dotfill}} % for handwritten dates
+
+\renewcommand{\maketitle}{%
+  \hypersetup{pdftitle={\@title}, pdfauthor={\@author}}%
+  % ---- front ----
+  \begin{titlepage}
+    \centering\setstretch{1.15}
+    \vspace*{15mm}
+    {\large Biologie\par}
+    \vspace{25mm}
+    {\LARGE\bfseries\@title\par}
+    \vfill
+    Inaugural-Dissertation\\
+    zur Erlangung des Doktorgrades\\
+    der Naturwissenschaften im Fachbereich Biologie\\
+    der Mathematisch-Naturwissenschaftlichen Fakultät\\
+    der Universität Münster\par
+    \vspace{30mm}
+    vorgelegt von\par\medskip
+    {\large\@author\par}\medskip
+    aus \@birthplace\par\medskip
+    -- \@submissionyear{} --\par
+    \vspace*{15mm}
+  % ---- back ----
+    \newpage\thispagestyle{empty}
+    \raggedright\setstretch{1.15}
+    \vspace*{\fill}
+    \begin{tabular}{@{}b{62mm}@{}l@{}}
+      \@deanlabel:                    & \@dean       \\[5mm]
+      \@firstrevlabel:                & \@firstrev   \\[5mm]
+      \@secondrevlabel:               & \@secondrev  \\[5mm]
+      Tag der mündlichen Prüfung(en): & \@titleblank \\[5mm]
+      Tag der Promotion:              & \@titleblank
+    \end{tabular}
+  \end{titlepage}%
+}
+\makeatother

@@ -1,0 +1,10 @@
+﻿Name,Localization,Cell type,Organism,Function,Ref
+Actin Patches,Membrane,-,-,Endocytosis,\cite{Goode.2015}
+Balbiani Body,Cytoplasm,"Oocyte, germ cells",\species{D. rerio},"Storage of organelles, maternal \glspl{mrna} and proteins",\cite{Guraya.1979}
+Cajal body,Nucleus,-,-,Maintains the splicing machinery ,\cite{Decker.2012}
+Germ granules,Perinuclear,Germ cells,\species{D. rerio},Storage of germ line relevant proteins and \glspl{mrna},\cite{strasser}
+Nucleolus,Nucleus,-,-,Ribosomal biogenesis,"\cite{Vincent.1995, Lafo.2021}"
+\Glspl{pb},Cytoplasm,-,-,\gls{mrna} decay and silencing,\cite{Eulalio.2007}
+P granules,Perinuclear/ Cytoplasmic,Germ cells,\species{C. Elegans},Storage of germ line relevant proteins and \glspl{mrna},"\cite{Smith.2016, Brangwynne.2009}"
+Stress granule,Cytoplasm,-,-,"Sequestration of \glspl{mrna}, translational regulation",\cite{Decker.2012}
+Synaptic densities,Cytoplasm,Neurons,-,Neurotransmission,\cite{Zeng.2016}

@@ -1,0 +1,249 @@
+%% thesis.sty — preamble for a doctoral thesis in cell/developmental biology
+%% Compile with LuaLaTeX + Biber.
+%% Intended class: \documentclass[11pt,a4paper,twoside,openright]{book}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{thesis}[2026/09/22 Doctoral thesis preamble]
+
+\RequirePackage{iftex}
+\RequireLuaTeX
+
+% --------------------------------------------------------------------
+% Page layout (two-sided: inner = binding side, alternates odd/even)
+% --------------------------------------------------------------------
+\RequirePackage[
+  a4paper,
+  twoside,
+  inner=30mm,          % binding side (right margin on even pages)
+  outer=22mm,
+  top=25mm,
+  bottom=30mm,
+  bindingoffset=5mm,   % extra space swallowed by the binding
+  headheight=14pt,
+]{geometry}
+
+% --------------------------------------------------------------------
+% Line spacing
+% --------------------------------------------------------------------
+\RequirePackage{setspace}
+\setstretch{1.3}       % comfortable reading; use \onehalfspacing or
+                       % \doublespacing if your regulations demand it
+
+% --------------------------------------------------------------------
+% Fonts (Lora static files; path is relative to the main .tex file)
+% --------------------------------------------------------------------
+\RequirePackage{fontspec}
+\setmainfont{Lora}[
+  Path           = src/fonts/Lora/static/,
+  Extension      = .ttf,
+  UprightFont    = *-Regular,
+  BoldFont       = *-Bold,
+  ItalicFont     = *-Italic,
+  BoldItalicFont = *-BoldItalic,
+  Ligatures      = TeX,
+]
+
+% --------------------------------------------------------------------
+% Typography
+% --------------------------------------------------------------------
+\RequirePackage[final]{microtype}
+\RequirePackage[base]{babel}
+
+% --------------------------------------------------------------------
+% Figures and tables
+% --------------------------------------------------------------------
+\RequirePackage{graphicx}
+\graphicspath{{figures/}}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{xltabular}   % tabularx that can break across pages
+\RequirePackage{siunitx}     % \si{} units used inside CSV data cells
+\newcolumntype{L}{>{\raggedright\arraybackslash}X} % ragged-right X column
+
+% --------------------------------------------------------------------
+% CSV import -> booktabs + tabularx
+%   \csvbooktabularx[<csvsimple options>]{<column spec>}{<file.csv>}
+%   First CSV row = header (above \midrule); table spans \linewidth,
+%   so the column spec needs at least one X or L column.
+%   e.g. \csvbooktabularx{llrL}{data/embryos.csv}
+%        \csvbooktabularx[separator=semicolon]{lXX}{data/qpcr.csv}
+% --------------------------------------------------------------------
+\RequirePackage[l3]{csvsimple}
+\ExplSyntaxOn
+\NewDocumentCommand \csvbooktabularx { O{} m m }
+  {
+    \csvreader
+      [
+        no~head,
+        generic~collected~table = tabularx,
+        generic~table~options   = {{\linewidth}{#2}},
+        table~head              = \toprule,
+        late~after~first~line   = \\ \midrule,
+        table~foot              = \bottomrule,
+        #1
+      ]
+      {#3}{}{\csvlinetotablerow}
+  }
+
+% Long version: breaks across pages, repeats the header on every page.
+%   \csvbooklongtable[<csvsimple options>]{<column spec>}{<file.csv>}
+%                    {<caption>}{<label>}
+%   Use it outside a table float (it floats-free by design);
+%   <label> may be left empty.
+%   e.g. \csvbooklongtable{lLl}{data/antibodies.csv}
+%          {Primary antibodies used in this study.}{tab:antibodies}
+\tl_new:N  \g__thesis_csvhead_tl
+\int_new:N \g__thesis_csvcols_int
+\NewDocumentCommand \csvbooklongtable { O{} m m m m }
+  {
+    % pass 1: read only the header row and store it
+    \csvreader
+      [ no~head, no~table, range = 1, #1 ]
+      {#3}{}
+      {
+        \tl_gset:Ne \g__thesis_csvhead_tl { \csvlinetotablerow }
+        \int_gset_eq:NN \g__thesis_csvcols_int \g_csvsim_columncount_int
+      }
+    % pass 2: the body, from line 2 on
+    \csvreader
+      [
+        no~head,
+        range                   = 2-,
+        before~table            = \begingroup\setstretch{1},  % match float tables
+        after~table             = \endgroup,
+        generic~collected~table = xltabular,
+        generic~table~options   = {{\linewidth}{#2}},
+        table~head              =
+          {
+            \caption{#4}
+            \tl_if_blank:nF {#5} { \label{#5} } \\
+            \toprule \g__thesis_csvhead_tl \\ \midrule
+            \endfirsthead
+            \multicolumn{\g__thesis_csvcols_int}{@{}l}
+              {\small\itshape\tablename{}~\thetable{}~(continued)} \\
+            \toprule \g__thesis_csvhead_tl \\ \midrule
+            \endhead
+            \midrule
+            \multicolumn{\g__thesis_csvcols_int}{r@{}}
+              {\small\itshape continued~on~next~page} \\
+            \endfoot
+            \bottomrule
+            \endlastfoot
+          },
+        table~foot              = ,
+        #1
+      ]
+      {#3}{}{\csvlinetotablerow}
+  }
+\ExplSyntaxOff
+
+% --------------------------------------------------------------------
+% Biology: species names
+% --------------------------------------------------------------------
+\RequirePackage{biocon}
+% Example (put in your main file):
+% \newanimal{dmel}{genus=Drosophila, epithet=melanogaster, author=Meigen, year=1830}
+% \animal{dmel}    -> full name on first use, "D. melanogaster" afterwards
+% \animal[f]{dmel} -> force full name, \animal[a]{dmel} -> force abbreviation
+
+% --------------------------------------------------------------------
+% Boxes
+% --------------------------------------------------------------------
+\RequirePackage[skins,breakable]{tcolorbox}
+\definecolor{thesisaccent}{HTML}{2F5D62}
+
+\newtcolorbox{infobox}[1][]{%
+  enhanced, breakable,
+  colback=thesisaccent!6, colframe=thesisaccent,
+  boxrule=0.6pt, arc=2pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt,
+  fonttitle=\bfseries, coltitle=white,
+  title={#1},
+}
+
+\newtcolorbox{keybox}{%
+  enhanced, breakable, frame hidden,
+  colback=thesisaccent!6,
+  borderline west={2.5pt}{0pt}{thesisaccent},
+  sharp corners,
+  left=8pt, right=6pt, top=4pt, bottom=4pt,
+}
+
+% --------------------------------------------------------------------
+% Bibliography (add \addbibresource{...} in the main file)
+% --------------------------------------------------------------------
+\RequirePackage[
+  backend=biber,
+  style=numeric-comp,
+  autocite=superscript,
+  maxcitenames=2,
+  maxbibnames=10,
+  uniquelist=false,
+  giveninits=true,
+  uniquename=init,
+  doi=true, url=false, isbn=false,
+]{biblatex}
+\let\cite\autocite
+
+% --------------------------
+% Add fancy header and footer
+% --------------------------
+\RequirePackage{fancyhdr}
+\RequirePackage{etoolbox}
+
+% fancyhdr warns if the header is too small for its content
+\setlength{\headheight}{15pt}
+
+% --- Marks: chapter -> \leftmark, section -> \rightmark (no uppercase) ---
+\renewcommand{\chaptermark}[1]{%
+  \markboth{\if@mainmatter\thechapter.\ \fi#1}{}}
+\renewcommand{\sectionmark}[1]{%
+  \markright{\thesection\ #1}}
+
+% --- Main style: chapter in header, page number + section in footer ---
+\fancypagestyle{thesis}{%
+  \fancyhf{}%
+  \fancyhead[LE,RO]{\leftmark}%   chapter, outside
+  \fancyfoot[LE,RO]{\thepage}%    page number, outside
+  \fancyfoot[RE,LO]{\rightmark}%  section, inside
+  \renewcommand{\headrulewidth}{0.4pt}%
+  \renewcommand{\footrulewidth}{0.4pt}%
+}
+
+% --- Front matter: no header or footer at all, also on chapter pages ---
+\appto\frontmatter{%
+  \pagestyle{empty}%
+  \fancypagestyle{plain}{%
+    \fancyhf{}%
+    \renewcommand{\headrulewidth}{0pt}%
+    \renewcommand{\footrulewidth}{0pt}}%
+}
+
+% --- Main matter: thesis style; chapter opening pages show only the page number ---
+\appto\mainmatter{%
+  \pagestyle{thesis}%
+  \fancypagestyle{plain}{%
+    \fancyhf{}%
+    \fancyfoot[LE,RO]{\thepage}%
+    \renewcommand{\headrulewidth}{0pt}%
+    \renewcommand{\footrulewidth}{0pt}}%
+}
+
+
+% --------------------------------------------------------------------
+% Links and cross-references (keep these last)
+% --------------------------------------------------------------------
+\RequirePackage{epigraph}
+\RequirePackage[titles]{tocloft}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\RequirePackage{hyperref}
+\hypersetup{
+  colorlinks = true,
+  linkcolor  = thesisaccent,
+  citecolor  = thesisaccent,
+  urlcolor   = thesisaccent,
+  pdfdisplaydoctitle = true,
+}
+\urlstyle{same}   % URLs/DOIs in the text font
+\RequirePackage[capitalise,noabbrev]{cleveref}
+
+\endinput

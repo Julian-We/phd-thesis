@@ -1,6 +1,0 @@
----
-title: Some title
-
----
-# Markdown
-This should be based on Markdown

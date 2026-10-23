@@ -1,0 +1,13 @@
+﻿\bfseries Name,\bfseries  Provider,\bfseries  Application,\bfseries  Device,\bfseries  Version
+Visiview,Visitron Systems,Image Acquisition,SD2,4.4.0.18
+Visiview,Visitron Systems,Image Acquisition,SD1,4.5.0.14
+Zen 2010B SP1,Zeiss,Image Acquisition,LSM 710,6.0.0.485
+SnapGene,GSL Biotech LLC,In silico Cloning,,"6.0\,"
+VS Code,Microsoft,Python Programming,,1.64.0+
+ImageJ,NIH,Image Processing,,2.1.0/1.53c
+NanoDrop 1000,Thermo Scientific,Measure DNA and RNA concentrations,NanoDrop,"3.8.1\,"
+Affinity Designer,Serif Ltd.,Figures/Vector Graphics,,1.10.4+
+Prism,Graphpad,Statistics,,"9.2.0\,"
+Papers,Digital Science \& Research Solutions Inc.,Reference Management,,4.28.0+
+Texpad,Valletta Ventures Ltd,Thesis formulation,,"1.9.7\,"
+Imaris,Oxford Instruments,\gls{3d} segmentation,-,"9.8.0\,"

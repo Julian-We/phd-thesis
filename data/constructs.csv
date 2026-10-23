@@ -1,0 +1,9 @@
+﻿\bfseries  Name, \bfseries  Internal ID,\bfseries  Description,\bfseries  Amount injected [\si{\pico\gram}]
+\itshape CLIP170H-mCherry.nos3'UTR,C584,"Labels \glspl{mt} in \glspl{pgc}, when overexpressed",80
+\itshape DN-ROCK.nos3'UTR,432,DN-ROCK,200
+\itshape H2A-mCherry.globin3'UTR,B325,Labels nucleus globally,80
+\itshape H2A-tagBFP.SV40polyA,D846,Labels nucleus globally,50
+\itshape vasa-GFP-vasa.vasa3'UTR,291,Labels \glspl{granule},80
+\itshape vasa(AA1-164)-dendra2.nos3'UTR,E641,"Labels \glspl{granule}, photoconvertible",80
+\itshape vasa(AA1-164)-paGFP.nos3'UTR,E734,"Labels \glspl{granule}, photoactivatable",100
+\itshape cxcr4b-paGFP.nos3'UTR,A879,Injection control,0-200

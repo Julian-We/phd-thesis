@@ -1,45 +1,65 @@
-\documentclass[11pt,a4paper]{report}
-\usepackage[a4paper, margin=2.5cm]{geometry}
-\usepackage{fontspec}
-\setmainfont{Lora}
-\usepackage{setspace}
-\onehalfspacing
-\usepackage{multicol}
-\usepackage{graphicx}
-\usepackage{minted}
-\usepackage{cite}
-\usepackage{csvsimple}
-\usepackage{siunitx}
-
-
-\counterwithout{figure}{chapter}
-\usepackage{caption}
+\documentclass[11pt,a4paper,twoside,openright]{book}
+\usepackage{thesis}
 \usepackage{lipsum}
+\input{src/titlepage.tex}
+\addbibresource{literature.bib}
 
+\newanimal{dr}{genus=Danio, epithet=rerio, author=Hamilton, year=1822}
+\newanimal{ce}{genus=Caenorhabditis, epithet=elegans, author=Maupas, year=1900}
+\newanimal{dm}{genus=Drosophila, epithet=melanogaster, author=Meigen, year=1830}
 
-\usepackage{epigraph}
-
-
-\usepackage{hyperref}
-\setlength{\columnsep}{1cm}
-
-
-\author{Julian W.R. Wegner}
-\title{Phase separation and translation as a concept for things}
-\date{January 17th, 2027}
+% Title page contents
+\title{Germ granules act as repositories, rather than translation hubs in zebrafish primordial germ cells}
+\author{Julian W.R. Wegner}   
+\birthplace{Böblingen}
+\submissionyear{2027}
+\dean[Dekan]{Prof.\ Dr.\ Jürgen Gadau}
+\firstreviewer[Erster Gutachter]{Prof.\ Dr.\ Erez Raz}
+\secondreviewer[Zweite Gutachter]{Prof.\ Dr.\ Milos Galic}
 
 \begin{document}
-
 \maketitle
+\frontmatter
+\chapter*{Abstract}
+\input{text/abstract.tex}
 
-\twocolumn
+\chapter*{Declaration of Academic Integrity}
+Hiermit versichere ich, dass ich die vorgelegte Dissertation selbst und ohne unerlaubte Hilfe angefertigt, alle in Anspruch genommenen Quellen und Hilfsmittel in der Dissertation angegeben habe und die Dissertation nicht bereits anderweitig als Prüfungsarbeit vorgelegen hat.
+
+\vspace{1em}
+
+\noindent
+I hereby confirm that the submitted thesis is solely my own work and that I have used no sources or aids other than those specified therein. I declare that the dissertation has never been submitted in its present or modified version in connection with any academic examination.
+
+\vspace{2.5cm}
+
+\noindent
+Münster, den \makebox[3cm]{\dotfill}\hfill
+\begin{tabular}[t]{@{}c@{}}
+  \makebox[7cm]{\dotfill}\\
+  Julian W.R. Wegner
+\end{tabular}
+
+\chapter*{Acknowledgements}
+\input{text/acknowledgements.tex}
+\pagebreak
+\tableofcontents
+
+\mainmatter
 \chapter{Introduction}
-%\epigraph{\raggedleft The problem is not the problem, the problem is your attitude about the problem. Do you understand?}{Captain Jack Sparrow}
-\epigraph{The problem is not the problem, the problem is your attitude about the problem. Do you understand?}{Captain Jack Sparrow}
-\paragraph{Some paragraph}
-\lipsum[3]
+\input{text/introduction.tex}
 
-\paragraph{The next paragraph}
-\lipsum[5]
+\chapter{Results}
+\input{text/results.tex}
+
+\chapter{Discussion}
+\input{text/discussion.tex}
+
+\chapter{Materials and Methods}
+\input{text/materials.tex}
+\input{text/methods.tex}
+
+\backmatter
+\printbibliography
 
 \end{document}
