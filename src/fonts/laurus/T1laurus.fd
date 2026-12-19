@@ -1,0 +1,12 @@
+\ProvidesFile{T1laurus.fd}[2026/09/30 Laurus (Lora + small caps), T1 encoding]
+\DeclareFontFamily{T1}{laurus}{}
+\DeclareFontShape{T1}{laurus}{m}{n} {<-> \laurus@scale laurus-t1}{}
+\DeclareFontShape{T1}{laurus}{m}{sc}{<-> \laurus@scale laurus-sc-t1}{}
+% only a Regular weight exists: map other series/shapes onto it
+\DeclareFontShape{T1}{laurus}{b}{n} {<-> ssub * laurus/m/n}{}
+\DeclareFontShape{T1}{laurus}{bx}{n}{<-> ssub * laurus/m/n}{}
+\DeclareFontShape{T1}{laurus}{b}{sc}{<-> ssub * laurus/m/sc}{}
+\DeclareFontShape{T1}{laurus}{bx}{sc}{<-> ssub * laurus/m/sc}{}
+\DeclareFontShape{T1}{laurus}{m}{it}{<-> ssub * laurus/m/n}{}
+\DeclareFontShape{T1}{laurus}{m}{sl}{<-> ssub * laurus/m/n}{}
+\endinput

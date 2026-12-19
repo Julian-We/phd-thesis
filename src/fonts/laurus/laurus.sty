@@ -1,0 +1,30 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{laurus}[2026/09/30 v1.0 Laurus: Lora with true small caps]
+% Options: scale=<factor>  (pdfLaTeX only; fontspec users use Scale=)
+\RequirePackage{iftex}
+\def\laurus@scalefactor{}
+\DeclareOption*{\expandafter\laurus@parseopt\CurrentOption=\relax}
+\def\laurus@parseopt#1=#2\relax{%
+  \def\@tempa{#1}\def\@tempb{scale}%
+  \ifx\@tempa\@tempb\def\laurus@scalefactor{s*[\laurus@strip#2]}\fi}
+\def\laurus@strip#1={#1}
+\ProcessOptions\relax
+\iftutex
+  % ---------- XeLaTeX / LuaLaTeX: OpenType smcp does the work ----------
+  \RequirePackage{fontspec}
+  \setmainfont{Laurus-Regular.ttf}[
+    Ligatures=TeX,
+    SmallCapsFeatures={Letters=SmallCaps},
+    BoldFont=*, ItalicFont=*, BoldItalicFont=*]
+  % \textcsc: capitals AND lowercase to small caps (acronyms: \textcsc{NASA})
+  \DeclareRobustCommand\textcsc[1]{{\addfontfeatures{Letters={SmallCaps,UppercaseSmallCaps}}#1}}
+\else
+  % ---------- pdfLaTeX: TFM/VF metrics generated with otftotfm ----------
+  \RequirePackage[T1]{fontenc}
+  \edef\laurus@scale{\laurus@scalefactor}
+  \pdfmapfile{+laurus.map}
+  \renewcommand*\rmdefault{laurus}
+  \DeclareRobustCommand\textcsc[1]{\textsc{\MakeLowercase{#1}}}
+\fi
+\renewcommand*\familydefault{\rmdefault}
+\endinput
